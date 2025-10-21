@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Stok Produk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 10px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      text-align: center;
+      padding: 14px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-card h4 {
+      margin: 10px 0 6px;
+      color: #f1c40f;
+      font-weight: 600;
+    }
+
+    .product-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ready {
+      background: #27ae60;
+    }
+
+    .habis {
+      background: #e74c3c;
+    }
+
+    .edit-btn {
+      margin-top: 8px;
+      background: #f39c12;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+      background: #d68910;
+    }
+
+    .back-btn {
+      display: block;
+      margin: 24px auto 0;
+      background: #3498db;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #2980b9;
+    }
+
+    @media (max-width: 600px) {
+      .product-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kelola Status Stok Produk</h2>
+
+    <div class="product-list" id="productList"></div>
+
+    <button class="back-btn" onclick="window.history.back()">⬅️ Kembali</button>
+  </div>
+
+  <script>
+    // Contoh data produk — nanti bisa diganti ambil dari database atau API
+    const produkList = [
+      { nama: "Kursi Rotan Modern", harga: "Rp 1.250.000", gambar: "https://via.placeholder.com/300x200?text=Kursi+Rotan", stok: "ready" },
+      { nama: "Meja Anyaman Kayu", harga: "Rp 850.000", gambar: "https://via.placeholder.com/300x200?text=Meja+Anyaman", stok: "habis" },
+      { nama: "Lampu Gantung Rotan", harga: "Rp 450.000", gambar: "https://via.placeholder.com/300x200?text=Lampu+Rotan", stok: "ready" },
+      { nama: "Rak Pajangan Kayu", harga: "Rp 650.000", gambar: "https://via.placeholder.com/300x200?text=Rak+Kayu", stok: "ready" }
+    ];
+
+    const productListDiv = document.getElementById('productList');
+
+    function tampilkanProduk() {
+      productListDiv.innerHTML = '';
+      produkList.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.classList.add('product-card');
+
+        const statusClass = p.stok === 'ready' ? 'ready' : 'habis';
+        const statusText = p.stok === 'ready' ? 'Tersedia' : 'Habis / Restok';
+
+        card.innerHTML = `
+          <img src="${p.gambar}" alt="${p.nama}">
+          <h4>${p.nama}</h4>
+          <p>${p.harga}</p>
+          <span class="status ${statusClass}">${statusText}</span><br>
+          <button class="edit-btn" onclick="ubahStatus(${i})">Ubah Status</button>
+        `;
+
+        productListDiv.appendChild(card);
+      });
+    }
+
+    function ubahStatus(index) {
+      const produk = produkList[index];
+      produk.stok = produk.stok === 'ready' ? 'habis' : 'ready';
+      tampilkanProduk();
+    }
+
+    tampilkanProduk();
+  </script>
+</body>
+</html>
